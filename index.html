@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRAND THEFT ATTACK V </title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: Arial, sans-serif;
+    }
+
+    /* HALAMAN PEMBUKA */
+    #halaman-awal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.55)),
+        url("https://files.catbox.moe/p893fm.jpeg")
+        center / cover no-repeat;
+      z-index: 1;
+    }
+
+    .kotak-foto {
+      width: 220px;
+      height: 220px;
+      border: 3px solid white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255,255,255,.35);
+    }
+
+    .kotak-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #halaman-awal h1 {
+      margin: 0;
+      color: white;
+      font-size: 27px;
+      text-align: center;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    #tombol-mulai {
+      padding: 13px 35px;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #111;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* VIDEO */
+    #layar-video,
+    #layar-video-kedua {
+      position: fixed;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+
+    #layar-video {
+      z-index: 2;
+    }
+
+    #layar-video-kedua {
+      z-index: 3;
+    }
+
+    #video-utama,
+    #video-kedua {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* NOTIFIKASI TENGAH */
+    #notifikasi-lock {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0,0,0,.60);
+    }
+
+    .kotak-notifikasi {
+      width: 100%;
+      max-width: 420px;
+      min-height: 220px;
+      padding: 24px;
+      background: #424242;
+      color: white;
+      border-radius: 4px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kotak-notifikasi p {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    #tombol-oke {
+      align-self: flex-end;
+      margin-top: 25px;
+      padding: 12px 18px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HALAMAN PEMBUKA -->
+  <div id="halaman-awal">
+    <div class="kotak-foto">
+      <img
+        src="https://files.catbox.moe/w14xa2.jpeg"
+        alt="Foto pembuka">
+    </div>
+
+    <h1>GRAND THEFT ATTACK V</h1>
+
+    <button id="tombol-mulai" type="button">START</button>
+  </div>
+
+  <!-- VIDEO PERTAMA -->
+  <div id="layar-video">
+    <video
+      id="video-utama"
+      src="https://files.catbox.moe/c96ur8.mp4"
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      controlslist="nodownload nofullscreen noremoteplayback">
+    </video>
+  </div>
+
+  <!-- VIDEO KEDUA TANPA SUARA -->
+  <div id="layar-video-kedua">
+    <video
+      id="video-kedua"
+      src="https://files.catbox.moe/ky9fcp.mp4"
+      muted
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      controlslist="nodownload nofullscreen noremoteplayback">
+    </video>
+  </div>
+
+  <!-- SOUND NOTIFIKASI -->
+  <audio
+    id="sound-notifikasi"
+    src="https://files.catbox.moe/ylkltz.mp4"
+    preload="auto">
+  </audio>
+
+  <!-- NOTIFIKASI -->
+  <div id="notifikasi-lock">
+    <div class="kotak-notifikasi">
+      <p>
+        ⚠️ TOLOL MASIH PERCAYA GITUAN,WKWKWK KALAU MAU MAIN YANG BELI SENDIRI TOLOL 😹 
+        
+      🟢 SYESTEM ON MODE NYEBAR VIRUS SEDANG DIJALANKAN, Powered INTROVERT LOCK  ⚠️
+      </p>
+
+      <button id="tombol-oke" type="button">OKE</button>
+    </div>
+  </div>
+
+  <script>
+    const halamanAwal = document.getElementById("halaman-awal");
+    const tombolMulai = document.getElementById("tombol-mulai");
+
+    const layarVideo = document.getElementById("layar-video");
+    const videoPertama = document.getElementById("video-utama");
+
+    const layarKedua = document.getElementById("layar-video-kedua");
+    const videoKedua = document.getElementById("video-kedua");
+
+    const notifikasi = document.getElementById("notifikasi-lock");
+    const tombolOke = document.getElementById("tombol-oke");
+    const sound = document.getElementById("sound-notifikasi");
+
+    let jumlahPutaran = 0;
+    let sedangAnimasiNotif = false;
+
+    // MULAI: LANGSUNG PUTAR VIDEO PERTAMA
+    tombolMulai.addEventListener("click", () => {
+      halamanAwal.style.display = "none";
+      layarVideo.style.display = "block";
+
+      videoPertama.currentTime = 0;
+
+      videoPertama.play().catch((error) => {
+        console.error("Video pertama gagal diputar:", error);
+        layarVideo.style.display = "none";
+        halamanAwal.style.display = "flex";
+      });
+    });
+
+    // VIDEO PERTAMA SELESAI: TAMPILKAN VIDEO KEDUA
+    videoPertama.addEventListener("ended", async () => {
+      layarVideo.style.display = "none";
+      layarKedua.style.display = "block";
+      notifikasi.style.display = "flex";
+
+      jumlahPutaran = 0;
+      videoKedua.muted = true;
+      videoKedua.loop = false;
+      videoKedua.currentTime = 0;
+
+      try {
+        await videoKedua.play();
+      } catch (error) {
+        console.error("Video kedua gagal diputar:", error);
+      }
+    });
+
+    // VIDEO KEDUA DIPUTAR TOTAL 2 KALI
+    videoKedua.addEventListener("ended", async () => {
+      jumlahPutaran++;
+
+      if (jumlahPutaran < 2) {
+        videoKedua.currentTime = 0;
+
+        try {
+          await videoKedua.play();
+        } catch (error) {
+          console.error("Pengulangan video gagal:", error);
+        }
+      } else {
+        videoKedua.pause();
+      }
+    });
+
+    // SETIAP KLIK OKE: PUTAR SOUND DAN KEDIPKAN NOTIFIKASI 2 KALI
+    tombolOke.addEventListener("click", async () => {
+      if (sedangAnimasiNotif) return;
+      sedangAnimasiNotif = true;
+
+      sound.pause();
+      sound.currentTime = 0;
+
+      sound.play().catch((error) => {
+        console.error("Sound gagal diputar:", error);
+      });
+
+      for (let i = 0; i < 50; i++) {
+        notifikasi.style.display = "none";
+
+        await new Promise(resolve => setTimeout(resolve, 10));
+
+        notifikasi.style.display = "flex";
+
+        if (i < 1) {
+          await new Promise(resolve => setTimeout(resolve, 10));
+        }
+      }
+
+      sedangAnimasiNotif = false;
+    });
+  </script>
+
+</body>
+</html>
